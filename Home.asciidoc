@@ -176,7 +176,7 @@
      Before use the lists, the files must be converted from ASCII format to
      binary format using the milter-regex-ip-prep standalone utility included
      in the milter-regex package.
-     cat delegated-*-latest | grep '|..|ipv[46]|' | sort -t '|' -k 3,4 | /in-stall-path/milter-regex-ip-prep ipv4.dat ipv6.dat
+     cat delegated-*-latest | grep '|..|ipv[46]|' | sort -t '|' -k 3,4 | /_path_/milter-regex-ip-prep ipv4.dat ipv6.dat
 
      ipv4file <file>
            Specify the file path of the IPv4 address allocation list.
