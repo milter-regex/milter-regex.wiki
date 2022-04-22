@@ -164,6 +164,7 @@
 
      To use the keyword 'country', prepare IP address allocation lists, and a
      few settings must be specified.
+     Specifying both ipv4file and ipv6file enables GeoIP.
 
      The RIR's address allocation list is available as follows;
      ftp://ftp.afrinic.net/pub/stats/afrinic/delegated-afrinic-latest
@@ -171,8 +172,11 @@
      ftp://ftp.arin.net/pub/stats/arin/delegated-arin-extended-latest
      ftp://ftp.lacnic.net/pub/stats/lacnic/delegated-lacnic-latest
      ftp://ftp.ripe.net/pub/stats/ripencc/delegated-ripencc-latest
+
      Before use the lists, the files must be converted from ASCII format to
-     binary format using the milter-regex-ip-prep standalone utility.
+     binary format using the milter-regex-ip-prep standalone utility included
+     in the milter-regex package.
+     cat delegated-*-latest | grep '|..|ipv[46]|' | sort -t '|' -k 3,4 | /in-stall-path/milter-regex-ip-prep ipv4.dat ipv6.dat
 
      ipv4file <file>
            Specify the file path of the IPv4 address allocation list.
@@ -314,6 +318,7 @@
      body /^Business Corp. for W.& L. AG/i and \
              ( body /043.*317.*0285/ or body /0041.43.317.02.85/ )
 
+
 ##### LOGGING
      milter-regex sends log messages to syslogd(8) using facility daemon and,
      with increasing verbosity, level err, notice, info and debug.  The fol-
@@ -343,6 +348,8 @@
 
 ##### FILES
      /etc/milter-regex.conf
+     IPv4 allocation data file specified by the keyword 'ipv4file'
+     IPv6 allocation data file specified by the keyword 'ipv6file'
 
 ##### SEE ALSO
      mailstats(1), regex(3), syslog(3), syslog.conf(5), re_format(7),
@@ -353,8 +360,8 @@
      Enhanced Mail System Status Codes, RFC 1893.
 
 ##### HISTORY
-     The first version of milter-regex was written in 2003.  Boolean expres-
-     sion evaluation was added in 2004.
+     The first version of milter-regex was written in 2003.
+     Boolean expression evaluation was added in 2004.
 
 ##### AUTHORS
      Daniel Hartmeier <daniel@benzedrine.cx>
